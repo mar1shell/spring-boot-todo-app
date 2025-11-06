@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App API</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 40px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        code {
+            background-color: #ecf0f1;
+            color: #c0392b;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.95em;
+        }
+        .endpoint {
+            background-color: #fafafa;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-right: 15px;
+        }
+        .post { background-color: #27ae60; }
+        .get { background-color: #2980b9; }
+        .put { background-color: #f39c12; }
+        .delete { background-color: #c0392b; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Welcome to the Todo API</h1>
+    <p>This is a multi-user, stateless REST API for a Todo application, built with Spring Boot and secured with HTTP Basic Authentication.</p>
+
+    <h2>Authentication</h2>
+    <p>
+        All endpoints (except for user registration) require <strong>HTTP Basic Auth</strong>.
+        Please send your username and password with each request.
+    </p>
+    <p>
+        If you do not provide credentials or provide invalid ones, you will receive a <code>401 Unauthorized</code> response.
+    </p>
+
+    <h2>API Endpoints</h2>
+
+    <h3>User Management</h3>
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <code>/users</code>
+        <p>Register a new user. The request body must be a JSON object with a <code>username</code> and <code>password</code>.</p>
+    </div>
+
+    <h3>Todo Management</h3>
+    <p>All task routes are protected. (Assuming your path is <code>/api/todos</code>. Change if needed.)</p>
+
+    <div class="endpoint">
+        <span class="method get">GET</span>
+        <code>/api/todos</code>
+        <p>Fetch all todos for the authenticated user.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method post">POST</span>
+        <code>/api/todos</code>
+        <p>Create a new todo. The body should be a JSON object with a <code>title</code> and optional <code>description</code>.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method put">PUT</span>
+        <code>/api/todos/{id}</code>
+        <p>Update an existing todo by its ID. You can only update your own todos.</p>
+    </div>
+
+    <div class="endpoint">
+        <span class="method delete">DELETE</span>
+        <code>/api/todos/{id}</code>
+        <p>Delete a todo by its ID. You can only delete your own todos.</p>
+    </div>
+</div>
+</body>
+</html>

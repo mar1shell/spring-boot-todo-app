@@ -32,7 +32,7 @@ public class TaskManager implements TaskService {
 
     @Override
     public void deleteTask(Long taskId, User user) {
-        Task task = taskRepository.findById(taskId).orElse(null);
+        Task task = taskRepository.findById(taskId).orElseThrow(() -> new ResourceNotFoundException("task not found"));
 
         taskRepository.delete(task);
     }
@@ -45,6 +45,7 @@ public class TaskManager implements TaskService {
     @Override
     public TaskResponse mapToResponse(Task task) {
         return TaskResponse.builder()
+                .id(task.getId())
                 .title(task.getTitle())
                 .description(task.getDescription())
                 .completed(task.isCompleted())
