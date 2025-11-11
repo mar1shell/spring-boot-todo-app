@@ -48,13 +48,13 @@ public class GlobalExceptionHandler {
                 .build();
     }
 
-//    @ExceptionHandler(Exception.class)
-//    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-//    public ApiError handleException(Exception ex) {
-//        return ApiError.builder()
-//                .status(HttpStatus.INTERNAL_SERVER_ERROR.value())
-//                .message("An unexpected internal error occurred.")
-//                .timestamp(LocalDateTime.now().toString())
-//                .build();
-//    }
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ApiError handleException(Exception ex) {
+        return ApiError.builder()
+                .status(HttpStatus.INTERNAL_SERVER_ERROR.value())
+                .message("An unexpected internal error occurred.")
+                .timestamp(LocalDateTime.now().toString())
+                .build();
+    }
 }
