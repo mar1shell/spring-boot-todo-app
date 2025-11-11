@@ -53,7 +53,7 @@ public class TaskController {
 
         TaskResponse taskResponse = taskService.updateTask(id, taskRequest, user);
 
-        return new ResponseEntity<>(taskResponse, HttpStatus.OK);
+        return ResponseEntity.ok(taskResponse);
     }
 
     @DeleteMapping("/{id}")
