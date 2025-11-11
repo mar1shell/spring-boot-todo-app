@@ -7,5 +7,8 @@ import lombok.Data;
 public class TaskRequest {
     @NotBlank
     private String title;
+
+    private boolean completed;
+
     private String description;
 }

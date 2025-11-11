@@ -5,13 +5,14 @@ import lombok.RequiredArgsConstructor;
 import me.mar1shell.springboottodoapp.dto.request.TaskRequest;
 import me.mar1shell.springboottodoapp.dto.response.TaskResponse;
 import me.mar1shell.springboottodoapp.model.User;
+import me.mar1shell.springboottodoapp.service.AuthenticationService;
 import me.mar1shell.springboottodoapp.service.TaskService;
-import me.mar1shell.springboottodoapp.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.List;
 
@@ -20,10 +21,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TaskController {
     private final TaskService taskService;
-    private final UserService userService;
+    private final AuthenticationService authenticationService;
 
     private User getAuthenticatedUser(UserDetails userDetails) {
-        return userService.getUserFromDetails(userDetails);
+        return authenticationService.getUserFromDetails(userDetails);
     }
 
     @PostMapping
@@ -47,7 +48,7 @@ public class TaskController {
     @PutMapping("/{id}")
     public ResponseEntity<TaskResponse> updateTask(@PathVariable Long id,
                                                    @Valid @RequestBody TaskRequest taskRequest,
-                                                   @AuthenticationPrincipal UserDetails userDetails) {
+                                                   @AuthenticationPrincipal UserDetails userDetails) throws NoResourceFoundException {
         User user = getAuthenticatedUser(userDetails);
 
         TaskResponse taskResponse = taskService.updateTask(id, taskRequest, user);
@@ -56,7 +57,7 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteTask(@PathVariable Long id, @AuthenticationPrincipal UserDetails userDetails) {
+    public ResponseEntity<Void> deleteTask(@PathVariable Long id, @AuthenticationPrincipal UserDetails userDetails) throws NoResourceFoundException {
         User user = getAuthenticatedUser(userDetails);
 
         taskService.deleteTask(id, user);
